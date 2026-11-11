@@ -1,0 +1,6 @@
+/* Caltrixio for WooCommerce: settings page. */
+#caltrixio-sync .spinner {
+	float: none;
+	margin: 0 6px 0 0;
+	vertical-align: -2px;
+}
