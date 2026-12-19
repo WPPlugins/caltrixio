@@ -86,6 +86,12 @@ class Caltrixio_Events {
 			return;
 		}
 		$cart = Caltrixio_Payloads::cart();
+		// Sum of the cart lines, not WC()->cart->get_total(): WooCommerce recalculates totals
+		// on this same hook at priority 20, after this handler, so the total is still stale here.
+		$cart_value = 0.0;
+		foreach ( $cart['items'] as $item ) {
+			$cart_value += ( isset( $item['price'] ) ? (float) $item['price'] : 0.0 ) * ( isset( $item['quantity'] ) ? (int) $item['quantity'] : 0 );
+		}
 		Caltrixio_Client::queue(
 			'/v1/track',
 			array(
@@ -96,7 +102,7 @@ class Caltrixio_Events {
 					Caltrixio_Payloads::product( $product, $quantity ),
 					array(
 						'cart_items' => $cart['items'],
-						'cart_value' => $cart['value'],
+						'cart_value' => round( $cart_value, wc_get_price_decimals() ),
 						'cart_url'   => wc_get_cart_url(),
 					)
 				),

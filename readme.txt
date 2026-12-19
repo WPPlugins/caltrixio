@@ -6,7 +6,7 @@ Tested up to: 7.1
 Requires PHP: 7.4
 WC requires at least: 8.0
 WC tested up to: 11.2
-Stable tag: 0.7.8
+Stable tag: 0.7.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -96,6 +96,9 @@ assets/js/caltrixio.js is built from the TypeScript source in assets/js/src with
     esbuild assets/js/src/index.ts --bundle --minify --format=iife --target=es2018 --outfile=assets/js/caltrixio.js
 
 == Changelog ==
+
+= 0.7.9 =
+* "Added to Cart" sends the right cart_value: the sum of the cart's items, including the one just added. It was the cart total from before the item was added (often 0).
 
 = 0.7.8 =
 * The back-in-stock form and the settings page load their scripts and styles from files with WordPress's enqueue functions.

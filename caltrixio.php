@@ -3,7 +3,7 @@
  * Plugin Name:       Caltrixio for WooCommerce
  * Plugin URI:        https://caltrixio.com
  * Description:       Sends customers, orders and on-site activity to Caltrixio for email marketing automation.
- * Version:           0.7.8
+ * Version:           0.7.9
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Caltrixio, Inc.
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'CALTRIXIO_VERSION', '0.7.8' );
+define( 'CALTRIXIO_VERSION', '0.7.9' );
 define( 'CALTRIXIO_FILE', __FILE__ );
 define( 'CALTRIXIO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CALTRIXIO_URL', plugin_dir_url( __FILE__ ) );
